@@ -1,1 +1,57 @@
-[]
+[
+  {
+    "numero": 1,
+    "id": "MLB66067381",
+    "link": "https://meli.la/1VDXtzh",
+    "codigo": "DLDRZZ-QHYM",
+    "nome": "Porta-temperos giratório com 9 potes",
+    "preco": 36.96,
+    "emoji": "🧂",
+    "imagem": "img/1.jpg",
+    "data": "2026-12-06"
+  },
+  {
+    "numero": 2,
+    "id": "MLBU3487064882",
+    "link": "https://meli.la/2T7FCdn",
+    "codigo": "DLDRZZ-0ALC",
+    "nome": "Tábua de corte dupla face inox",
+    "preco": 38.9,
+    "emoji": "🔪",
+    "imagem": "img/2.jpg",
+    "data": "2026-12-06"
+  },
+  {
+    "numero": 3,
+    "id": "MLB62782082",
+    "link": "https://meli.la/1u6t13A",
+    "codigo": "DLDRZZ-TRHF",
+    "nome": "Coador de café inox reutilizável",
+    "preco": 29.59,
+    "emoji": "☕",
+    "imagem": "img/3.jpg",
+    "data": "2026-12-06"
+  },
+  {
+    "numero": 4,
+    "id": "MLB80864726",
+    "link": "https://meli.la/2mm9kT3",
+    "codigo": "DLDRZZ-ET24",
+    "nome": "Fatiador de legumes 16 em 1",
+    "preco": 39.77,
+    "emoji": "🥕",
+    "imagem": "img/4.jpg",
+    "data": "2026-12-06"
+  },
+  {
+    "numero": 5,
+    "id": "MLB79208824",
+    "link": "https://meli.la/1T5hVSV",
+    "codigo": "DLDRZZ-RW6J",
+    "nome": "Dispenser de detergente 3 em 1",
+    "preco": 36.77,
+    "emoji": "🧽",
+    "imagem": "img/5.jpg",
+    "data": "2026-12-06"
+  }
+]
