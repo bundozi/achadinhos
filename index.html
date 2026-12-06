@@ -1,323 +1,249 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaveta Esperta</title>
-<meta name="description" content="Achadinhos de casa e cozinha do Mercado Livre: produtos bem avaliados, com preço conferido.">
+<meta name="description" content="Achadinhos de casa e cozinha do Mercado Livre: produtos com nota alta, preço conferido e link direto.">
 
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://bundozi.github.io/achadinhos/">
 <meta property="og:url" content="https://bundozi.github.io/achadinhos/">
 <meta property="og:title" content="Gaveta Esperta">
-<meta property="og:description" content="Achadinhos de casa e cozinha do Mercado Livre: produtos bem avaliados, com preço conferido.">
+<meta property="og:description" content="Achadinhos de casa e cozinha do Mercado Livre: produtos com nota alta, preço conferido e link direto.">
 <meta property="og:image" content="https://bundozi.github.io/achadinhos/og.png">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f6f1e7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #f6f1e7; --surface: #ebe3d4; --card: #fffdf8; --white: #ffffff;
-    --ink: #2b241e; --muted: #6a5f54; --line: #ddd3c2; --accent: #a3472b; --accent-dark: #8a3a22;
-    --r-sm: 2px; --r: 4px;
-    --m-in: 150ms; --m-out: 120ms; --m-press: 90ms; --m-image: 600ms; --m-image-out: 400ms;
-    --ease: cubic-bezier(.2,.8,.2,1);
-    --gutter: 20px; --wrap: 1200px;
-  }
-  @media (min-width: 640px) { :root { --gutter: 32px; } }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
-  body { background: var(--bg); color: var(--ink); font: 400 16px/26px 'Figtree', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  img { display: block; max-width: 100%; }
-  button, input, select { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .wrap { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
-
-  /* tipografia */
-  .h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 37px; letter-spacing: -.02em; font-variation-settings: 'opsz' 96; }
-  .h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 24px; line-height: 30px; letter-spacing: -.015em; font-variation-settings: 'opsz' 72; }
-  .lead { font-size: 18px; line-height: 28px; color: var(--muted); max-width: 40em; }
-  .label { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--muted); }
-  @media (min-width: 1024px) {
-    .h1 { font-size: 48px; line-height: 53px; }
-    .h2 { font-size: 32px; line-height: 40px; }
-    .lead { font-size: 20px; line-height: 30px; }
-  }
-
-  /* botões */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: var(--r-sm);
-         font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff;
-         transition: background-color var(--m-out) var(--ease), color var(--m-out) var(--ease), transform var(--m-press) var(--ease); }
-  .btn--out { background: transparent; color: var(--ink); border-color: var(--ink); }
-  .btn:active { transform: translateY(1px) scale(.985); }
-  @media (hover: hover) and (pointer: fine) {
-    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transition-duration: var(--m-in); }
-    .btn--out:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  }
-
-  /* topo */
-  .faixa { background: var(--ink); color: var(--bg); font-size: 13px; line-height: 16px; text-align: center; padding: 10px var(--gutter); }
-  .faixa-ex { background: #1E1B19; color: #FFD66B; font-weight: 500; letter-spacing: .04em; }
-  header.topo { border-bottom: 1px solid var(--line); background: var(--bg); }
-  header.topo .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 24px; }
-  .marca { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 22px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
-  nav.menu { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
-  nav.menu a { text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color var(--m-out) var(--ease); }
-  nav.menu a[aria-current] { border-color: var(--ink); }
-  nav.menu .so-desk { display: none; }
-  @media (min-width: 1024px) { header.topo .wrap { height: 72px; } nav.menu .so-desk { display: inline; } }
-  @media (hover: hover) and (pointer: fine) { nav.menu a:hover { border-color: var(--ink); } }
-
-  /* texto corrido (sobre, privacidade) */
-  .prosa { max-width: 680px; padding: 48px 0 72px; }
-  .prosa .h1 { margin-bottom: 16px; }
-  .prosa h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 24px; line-height: 30px; letter-spacing: -.015em; margin: 40px 0 12px; }
-  .prosa p + p { margin-top: 12px; }
-  .prosa ul { margin-top: 12px; padding-left: 20px; }
-  .prosa li + li { margin-top: 6px; }
-  .prosa a { color: var(--accent); }
-  @media (min-width: 1024px) { .prosa { padding: 96px 0 120px; } }
-
-  /* rodapé */
-  footer.rodape { background: var(--surface); padding: 48px 0 32px; font-size: 14px; line-height: 20px; color: var(--muted); }
-  .rodape-grade { display: grid; gap: 32px; grid-template-columns: 1fr 1fr; }
-  .rodape-grade > div:first-child { grid-column: 1 / -1; }
-  .rodape .marca { color: var(--ink); font-size: 20px; }
-  .rodape p { margin-top: 8px; max-width: 34em; }
-  .rodape h3 { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
-  .rodape ul { list-style: none; display: grid; gap: 8px; }
-  .rodape ul a { text-decoration: none; }
-  .rodape .rodape-aviso { max-width: none; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 20px; font-size: 13px; line-height: 20px; }
-  @media (min-width: 1024px) {
-    footer.rodape { padding: 72px 0 40px; }
-    .rodape-grade { grid-template-columns: 2fr 1fr 1fr; }
-    .rodape-grade > div:first-child { grid-column: auto; }
-  }
-  @media (hover: hover) and (pointer: fine) { .rodape ul a:hover { color: var(--ink); text-decoration: underline; } }
-
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; } }
-  
-  /* abertura */
-  .abertura { padding-top: 32px; padding-bottom: 24px; }
-  .abertura .h1 { max-width: 15em; }
-  .abertura .lead { margin-top: 12px; }
-  .busca { margin-top: 24px; position: relative; max-width: 560px; }
-  .busca input { width: 100%; height: 52px; padding: 0 48px 0 46px; border: 1px solid var(--ink); border-radius: var(--r-sm); background: var(--white); font-size: 16px; -webkit-appearance: none; appearance: none; }
-  .busca input::placeholder { color: var(--muted); }
-  .busca input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
-  .busca svg { position: absolute; left: 16px; top: 16px; width: 20px; height: 20px; stroke: var(--muted); pointer-events: none; }
-  .busca .limpar { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 22px; display: none; }
-  .busca.tem-texto .limpar { display: block; }
-  .busca-dica { margin-top: 8px; }
-  @media (min-width: 1024px) { .abertura { padding-top: 72px; padding-bottom: 48px; } .busca { margin-top: 32px; } }
-
-  /* lista de produtos */
-  .secao-produtos { padding-top: 8px; padding-bottom: 72px; }
-  .barra { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-  .barra .label { margin-top: 4px; }
-  .ordem { display: flex; align-items: center; gap: 8px; }
-  .ordem select { height: 40px; padding: 0 32px 0 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%232b241e' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; -webkit-appearance: none; appearance: none; font-size: 14px; cursor: pointer; }
-  .ordem label { display: none; }
-  @media (min-width: 640px) { .ordem label { display: inline; } }
-
-  .grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  @media (min-width: 640px) { .grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; } }
-  @media (min-width: 1024px) { .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; } .secao-produtos { padding-bottom: 120px; } }
-
-  .card { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 16px; }
-  .card[hidden] { display: none; }
-  .card .foto { position: relative; display: block; aspect-ratio: 1 / 1; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-  .card .foto img { width: 100%; height: 100%; object-fit: contain; padding: 8%; transition: transform var(--m-image-out) var(--ease); }
-  .card .foto .emoji { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; font-size: 56px; }
-  .tag { position: absolute; top: 8px; font-size: 13px; line-height: 16px; font-weight: 500; padding: 4px 8px; border-radius: var(--r-sm); }
-  .tag-num { left: 8px; background: var(--ink); color: var(--bg); }
-  .tag-off { right: 8px; background: var(--accent); color: #fff; }
-  .card .nome { font-size: 16px; line-height: 22px; font-weight: 500; margin-top: 12px; text-decoration: none; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 44px; }
-  .aval { font-size: 13px; line-height: 18px; color: var(--muted); margin-top: 6px; }
-  .aval b { font-weight: 500; color: var(--ink); }
-  .aval .est { color: #8c6418; }
-  .preco { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
-  .preco strong { font-size: 20px; line-height: 26px; font-weight: 500; letter-spacing: -.01em; }
-  .preco s { font-size: 13px; color: var(--muted); }
-  .cod { margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 13px; line-height: 16px; color: var(--muted); text-align: left; }
-  .cod span { font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; color: var(--ink); letter-spacing: .02em; }
-  .cod svg { width: 14px; height: 14px; flex: none; stroke: currentColor; }
-  .cod.ok { color: #2e5b44; }
-  .card .btn { margin-top: auto; min-height: 44px; font-size: 15px; padding: 0 12px; width: 100%; }
-  .card .acoes { margin-top: 12px; display: flex; flex: 1; flex-direction: column; justify-content: flex-end; }
-  .card.destaque .foto { outline: 2px solid var(--accent); outline-offset: 3px; }
-  @media (hover: hover) and (pointer: fine) {
-    .card .foto:hover img { transform: scale(1.03); transition-duration: var(--m-image); }
-    .card .nome:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .cod:hover { color: var(--ink); }
-  }
-  .vazio { display: none; padding: 48px 0; text-align: center; color: var(--muted); }
-  .vazio .btn { margin-top: 16px; }
-
-  /* como escolhemos */
-  .criterios { border-top: 1px solid var(--line); padding: 64px 0 72px; }
-  .criterios ol { list-style: none; display: grid; gap: 28px; margin-top: 32px; counter-reset: c; }
-  .criterios li { counter-increment: c; border-top: 1px solid var(--ink); padding-top: 16px; }
-  .criterios li::before { content: "0" counter(c); display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
-  .criterios h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 20px; line-height: 26px; }
-  .criterios p { color: var(--muted); margin-top: 6px; font-size: 15px; line-height: 23px; }
-  @media (min-width: 640px) { .criterios ol { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; } }
-  @media (min-width: 1024px) { .criterios { padding: 120px 0; } .criterios ol { grid-template-columns: repeat(4, 1fr); margin-top: 48px; } }
-
-  /* redes */
-  .redes { background: var(--surface); padding: 56px 0; }
-  .redes .wrap { display: grid; gap: 24px; }
-  .redes .acoes-redes { display: flex; flex-wrap: wrap; gap: 12px; }
-  .redes .lead { margin-top: 8px; }
-  @media (min-width: 1024px) { .redes { padding: 96px 0; } .redes .wrap { grid-template-columns: 1fr auto; align-items: center; } }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,30&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/movimento.css">
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<div class="faixa">Preços do Mercado Livre conferidos em 06/12/2026</div>
+<div class="faixa">Links de afiliado · mesmo preço do Mercado Livre</div>
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="">Gaveta Esperta</a>
     <nav class="menu" aria-label="Principal">
       <a href="#achadinhos" aria-current="page">Achadinhos</a>
-      <a class="so-desk" href="#como-escolhemos">Como escolhemos</a>
+      <a class="so-desk" href="#como-funciona">Como funciona</a>
       <a href="sobre/">Sobre</a>
       <a class="so-desk" href="https://www.instagram.com/gavetaesperta/" rel="noopener" target="_blank">Instagram</a>
     </nav>
   </div>
 </header>
-<main>
+<main id="conteudo">
 <section class="abertura wrap" aria-labelledby="titulo">
-  <h1 class="h1" id="titulo">Achadinhos de casa e cozinha do Mercado Livre</h1>
-  <p class="lead">5 produtos com nota 4,6 ou mais, a partir de R$ 29,59. Viu um número no post? Digite ele aqui.</p>
-  <form class="busca" role="search" onsubmit="return false">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Nº do post ou nome do produto" aria-label="Buscar pelo número do post ou pelo nome">
-    <button class="limpar" type="button" aria-label="Limpar busca">×</button>
-  </form>
+  <div class="grade-ab">
+    <div class="t-stagger">
+      <p class="label t-stagger-line t-stagger-line--1">Curadoria de casa e cozinha · Mercado Livre</p>
+      <h1 class="h1 t-stagger-line t-stagger-line--2" id="titulo">Achadinhos de cozinha que valem a compra</h1>
+      <p class="lead t-stagger-line t-stagger-line--3">5 produtos com nota 4,6 ou mais, a partir de R$ 29,59. Preços conferidos em 06/12/2026.</p>
+      <div class="t-stagger-line t-stagger-line--4">
+        <form class="busca" role="search" action="#achadinhos">
+          <div class="campo">
+            <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <label class="sr" for="q">Buscar pelo número do post ou pelo nome</label>
+            <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="Nº do post ou nome">
+            <button class="limpar" type="button" aria-label="Limpar busca">×</button>
+          </div>
+          <button class="btn" type="submit">Buscar</button>
+        </form>
+        
+        <div class="ultimo">
+          <span class="label">No último post, 06/12</span>
+          <a class="link-seta t-learn" href="#achadinhos"><span class="txt">Cozinha com cara de rica gastando menos de R$ 40</span>
+            <span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+    
+    <a class="capa-post" href="#achadinhos" tabindex="-1" aria-hidden="true">
+      <img src="img/posts/2026-12-06-cozinha-abaixo-40.jpg" alt="" width="720" height="900" fetchpriority="high">
+    </a>
+    
+  </div>
 </section>
 
-<section class="secao-produtos wrap" id="achadinhos" aria-labelledby="titulo-lista">
+<section class="achadinhos wrap" id="achadinhos" aria-labelledby="titulo-lista">
   <div class="barra">
     <div>
       <h2 class="h2" id="titulo-lista">Todos os achadinhos</h2>
-      <p class="label" id="contagem">5 produtos</p>
+      <p class="label" id="contagem" aria-live="polite">5 produtos</p>
     </div>
-    <div class="ordem">
-      <label class="label" for="ordem">Ordenar por</label>
-      <select id="ordem">
-        <option value="novos">Mais recentes</option>
-        <option value="preco">Menor preço</option>
-        <option value="desconto">Maior desconto</option>
-      </select>
+    
+    <div class="t-tabs" role="tablist" aria-label="Ordenar por">
+      <span class="t-tabs-pill" aria-hidden="true"></span>
+      <button class="t-tab" role="tab" type="button" aria-selected="true" data-ordem="novos">Recentes</button>
+      <button class="t-tab" role="tab" type="button" aria-selected="false" data-ordem="preco">Menor preço</button>
+      <button class="t-tab" role="tab" type="button" aria-selected="false" data-ordem="desconto">Desconto</button>
     </div>
+    
   </div>
+
+  
 
   <div class="grade" id="grade">
     
-    <article class="card" id="n5" data-num="5" data-nome="dispenser de detergente 3 em 1" data-preco="36.77" data-desconto="47" data-ordem="1">
+    <article class="card" id="n5" data-num="5" data-nome="dispenser de detergente 3 em 1" data-preco="36.77" data-desconto="47" data-ordem="1" data-post="2026-12-06-cozinha-abaixo-40">
       <a class="foto" href="https://meli.la/1T5hVSV" target="_blank" rel="noopener sponsored nofollow" tabindex="-1" aria-hidden="true">
-        <img src="img/5.jpg" alt="" loading="eager" width="600" height="600">
+        <img src="img/5.jpg" alt="" loading="eager" width="640" height="640">
         <span class="tag tag-num">Nº 5</span>
         <span class="tag tag-off">−47%</span>
       </a>
       <a class="nome" href="https://meli.la/1T5hVSV" target="_blank" rel="noopener sponsored nofollow">Dispenser de detergente 3 em 1</a>
+      <p class="benef">Detergente, esponja e palha de aço num lugar só: pia sempre arrumada</p>
       <p class="aval"><span class="est" aria-hidden="true">★</span> <b>4,8</b> · +10 mil vendidos</p>
-      <p class="preco"><s aria-label="Antes R$ 69,90">R$ 69,90</s><strong>R$ 36,77</strong></p>
-      <button class="cod" type="button" data-cod="DLDRZZ-RW6J" aria-label="Copiar o código DLDRZZ-RW6J para buscar no app">
-        Código <span>DLDRZZ-RW6J</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
-      </button>
-      <div class="acoes"><a class="btn" href="https://meli.la/1T5hVSV" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Dispenser de detergente 3 em 1 no Mercado Livre">Ver oferta</a></div>
+      <p class="preco"><s><span class="sr">Antes </span>R$ 69,90</s><strong>R$ 36,77</strong></p>
+      <div class="acoes">
+        <a class="btn" href="https://meli.la/1T5hVSV" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Dispenser de detergente 3 em 1 no Mercado Livre">Ver oferta</a>
+        <button class="cod" type="button" data-cod="DLDRZZ-RW6J" aria-label="Copiar o código DLDRZZ-RW6J para buscar no app">
+          Código <span>DLDRZZ-RW6J</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+        </button>
+      </div>
     </article>
     
-    <article class="card" id="n4" data-num="4" data-nome="fatiador de legumes 16 em 1" data-preco="39.77" data-desconto="34" data-ordem="2">
+    <article class="card" id="n4" data-num="4" data-nome="fatiador de legumes 16 em 1" data-preco="39.77" data-desconto="34" data-ordem="2" data-post="2026-12-06-cozinha-abaixo-40">
       <a class="foto" href="https://meli.la/2mm9kT3" target="_blank" rel="noopener sponsored nofollow" tabindex="-1" aria-hidden="true">
-        <img src="img/4.jpg" alt="" loading="eager" width="600" height="600">
+        <img src="img/4.jpg" alt="" loading="eager" width="640" height="640">
         <span class="tag tag-num">Nº 4</span>
         <span class="tag tag-off">−34%</span>
       </a>
       <a class="nome" href="https://meli.la/2mm9kT3" target="_blank" rel="noopener sponsored nofollow">Fatiador de legumes 16 em 1</a>
+      <p class="benef">Pica, fatia e rala em segundos, já caindo no recipiente</p>
       <p class="aval"><span class="est" aria-hidden="true">★</span> <b>4,6</b> · +10 mil vendidos</p>
-      <p class="preco"><s aria-label="Antes R$ 59,90">R$ 59,90</s><strong>R$ 39,77</strong></p>
-      <button class="cod" type="button" data-cod="DLDRZZ-ET24" aria-label="Copiar o código DLDRZZ-ET24 para buscar no app">
-        Código <span>DLDRZZ-ET24</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
-      </button>
-      <div class="acoes"><a class="btn" href="https://meli.la/2mm9kT3" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Fatiador de legumes 16 em 1 no Mercado Livre">Ver oferta</a></div>
+      <p class="preco"><s><span class="sr">Antes </span>R$ 59,90</s><strong>R$ 39,77</strong></p>
+      <div class="acoes">
+        <a class="btn" href="https://meli.la/2mm9kT3" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Fatiador de legumes 16 em 1 no Mercado Livre">Ver oferta</a>
+        <button class="cod" type="button" data-cod="DLDRZZ-ET24" aria-label="Copiar o código DLDRZZ-ET24 para buscar no app">
+          Código <span>DLDRZZ-ET24</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+        </button>
+      </div>
     </article>
     
-    <article class="card" id="n3" data-num="3" data-nome="coador de café inox reutilizável" data-preco="29.59" data-desconto="51" data-ordem="3">
+    <article class="card" id="n3" data-num="3" data-nome="coador de café inox reutilizável" data-preco="29.59" data-desconto="51" data-ordem="3" data-post="2026-12-06-cozinha-abaixo-40">
       <a class="foto" href="https://meli.la/1u6t13A" target="_blank" rel="noopener sponsored nofollow" tabindex="-1" aria-hidden="true">
-        <img src="img/3.jpg" alt="" loading="eager" width="600" height="600">
+        <img src="img/3.jpg" alt="" loading="eager" width="640" height="640">
         <span class="tag tag-num">Nº 3</span>
         <span class="tag tag-off">−51%</span>
       </a>
       <a class="nome" href="https://meli.la/1u6t13A" target="_blank" rel="noopener sponsored nofollow">Coador de café inox reutilizável</a>
+      <p class="benef">Adeus filtro de papel: é só lavar e usar de novo</p>
       <p class="aval"><span class="est" aria-hidden="true">★</span> <b>4,7</b> · +50 mil vendidos</p>
-      <p class="preco"><s aria-label="Antes R$ 59,99">R$ 59,99</s><strong>R$ 29,59</strong></p>
-      <button class="cod" type="button" data-cod="DLDRZZ-TRHF" aria-label="Copiar o código DLDRZZ-TRHF para buscar no app">
-        Código <span>DLDRZZ-TRHF</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
-      </button>
-      <div class="acoes"><a class="btn" href="https://meli.la/1u6t13A" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Coador de café inox reutilizável no Mercado Livre">Ver oferta</a></div>
+      <p class="preco"><s><span class="sr">Antes </span>R$ 59,99</s><strong>R$ 29,59</strong></p>
+      <div class="acoes">
+        <a class="btn" href="https://meli.la/1u6t13A" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Coador de café inox reutilizável no Mercado Livre">Ver oferta</a>
+        <button class="cod" type="button" data-cod="DLDRZZ-TRHF" aria-label="Copiar o código DLDRZZ-TRHF para buscar no app">
+          Código <span>DLDRZZ-TRHF</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+        </button>
+      </div>
     </article>
     
-    <article class="card" id="n2" data-num="2" data-nome="tábua de corte dupla face inox" data-preco="38.9" data-desconto="72" data-ordem="4">
+    <article class="card" id="n2" data-num="2" data-nome="tábua de corte dupla face inox" data-preco="38.9" data-desconto="72" data-ordem="4" data-post="2026-12-06-cozinha-abaixo-40">
       <a class="foto" href="https://meli.la/2T7FCdn" target="_blank" rel="noopener sponsored nofollow" tabindex="-1" aria-hidden="true">
-        <img src="img/2.jpg" alt="" loading="eager" width="600" height="600">
+        <img src="img/2.jpg" alt="" loading="eager" width="640" height="640">
         <span class="tag tag-num">Nº 2</span>
         <span class="tag tag-off">−72%</span>
       </a>
       <a class="nome" href="https://meli.la/2T7FCdn" target="_blank" rel="noopener sponsored nofollow">Tábua de corte dupla face inox</a>
+      <p class="benef">Um lado de aço inox, outro de fibra: separa carne e legumes</p>
       <p class="aval"><span class="est" aria-hidden="true">★</span> <b>4,9</b> · +10 mil vendidos</p>
-      <p class="preco"><s aria-label="Antes R$ 139,90">R$ 139,90</s><strong>R$ 38,90</strong></p>
-      <button class="cod" type="button" data-cod="DLDRZZ-0ALC" aria-label="Copiar o código DLDRZZ-0ALC para buscar no app">
-        Código <span>DLDRZZ-0ALC</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
-      </button>
-      <div class="acoes"><a class="btn" href="https://meli.la/2T7FCdn" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Tábua de corte dupla face inox no Mercado Livre">Ver oferta</a></div>
+      <p class="preco"><s><span class="sr">Antes </span>R$ 139,90</s><strong>R$ 38,90</strong></p>
+      <div class="acoes">
+        <a class="btn" href="https://meli.la/2T7FCdn" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Tábua de corte dupla face inox no Mercado Livre">Ver oferta</a>
+        <button class="cod" type="button" data-cod="DLDRZZ-0ALC" aria-label="Copiar o código DLDRZZ-0ALC para buscar no app">
+          Código <span>DLDRZZ-0ALC</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+        </button>
+      </div>
     </article>
     
-    <article class="card" id="n1" data-num="1" data-nome="porta-temperos giratório com 9 potes" data-preco="36.96" data-desconto="26" data-ordem="5">
+    <article class="card" id="n1" data-num="1" data-nome="porta-temperos giratório com 9 potes" data-preco="36.96" data-desconto="26" data-ordem="5" data-post="2026-12-06-cozinha-abaixo-40">
       <a class="foto" href="https://meli.la/1VDXtzh" target="_blank" rel="noopener sponsored nofollow" tabindex="-1" aria-hidden="true">
-        <img src="img/1.jpg" alt="" loading="lazy" width="600" height="600">
+        <img src="img/1.jpg" alt="" loading="lazy" width="640" height="640">
         <span class="tag tag-num">Nº 1</span>
         <span class="tag tag-off">−26%</span>
       </a>
       <a class="nome" href="https://meli.la/1VDXtzh" target="_blank" rel="noopener sponsored nofollow">Porta-temperos giratório com 9 potes</a>
+      <p class="benef">Gira 360° e deixa todos os temperos à mão (e lindos na bancada)</p>
       <p class="aval"><span class="est" aria-hidden="true">★</span> <b>4,9</b> · +10 mil vendidos</p>
-      <p class="preco"><s aria-label="Antes R$ 49,90">R$ 49,90</s><strong>R$ 36,96</strong></p>
-      <button class="cod" type="button" data-cod="DLDRZZ-QHYM" aria-label="Copiar o código DLDRZZ-QHYM para buscar no app">
-        Código <span>DLDRZZ-QHYM</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
-      </button>
-      <div class="acoes"><a class="btn" href="https://meli.la/1VDXtzh" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Porta-temperos giratório com 9 potes no Mercado Livre">Ver oferta</a></div>
+      <p class="preco"><s><span class="sr">Antes </span>R$ 49,90</s><strong>R$ 36,96</strong></p>
+      <div class="acoes">
+        <a class="btn" href="https://meli.la/1VDXtzh" target="_blank" rel="noopener sponsored nofollow" aria-label="Ver oferta de Porta-temperos giratório com 9 potes no Mercado Livre">Ver oferta</a>
+        <button class="cod" type="button" data-cod="DLDRZZ-QHYM" aria-label="Copiar o código DLDRZZ-QHYM para buscar no app">
+          Código <span>DLDRZZ-QHYM</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+        </button>
+      </div>
     </article>
     
   </div>
   
   <div class="vazio" id="vazio">
     <p>Nenhum produto com esse número ou nome.</p>
-    <button class="btn btn--out" type="button" id="ver-todos">Ver todos os achadinhos</button>
+    <button class="btn btn--sec" type="button" id="ver-todos">Ver todos os achadinhos</button>
   </div>
 </section>
 
-<section class="criterios" id="como-escolhemos" aria-labelledby="titulo-criterios">
+<section class="funciona" id="como-funciona" aria-labelledby="titulo-funciona">
   <div class="wrap">
-    <h2 class="h2" id="titulo-criterios">Como escolhemos os produtos</h2>
-    <ol>
-      <li><h3>Nota alta</h3><p>Só entra produto com avaliação 4,5 ou mais de quem já comprou.</p></li>
-      <li><h3>Muitas vendas</h3><p>Preferência por anúncios com milhares de vendas e lojas bem avaliadas.</p></li>
-      <li><h3>Preço do dia</h3><p>O preço é conferido no dia do post. Ele pode mudar depois, então confira na página.</p></li>
-      <li><h3>Uso de verdade</h3><p>Coisas que resolvem um problema da cozinha ou da casa, não só enfeite.</p></li>
-    </ol>
+    <h2 class="h2" id="titulo-funciona">Como funciona</h2>
+    <div class="grade-fn">
+      <div>
+        <h3 class="h3">Como escolhemos</h3>
+        <ol class="criterios">
+          <li><b>Nota alta</b><p>Avaliação 4,5 ou mais de quem já comprou.</p></li>
+          <li><b>Muitas vendas</b><p>Anúncios com milhares de vendas, de lojas bem avaliadas.</p></li>
+          <li><b>Preço do dia</b><p>Conferido no dia do post e mostrado com a data.</p></li>
+          <li><b>Uso de verdade</b><p>Resolve um problema da cozinha ou da casa.</p></li>
+        </ol>
+      </div>
+      <div class="faq">
+        <h3 class="h3">Perguntas frequentes</h3>
+        
+        
+        <div class="t-acc" data-open="false">
+          <button class="t-acc-head" type="button" aria-expanded="false" aria-controls="r1" id="p1">Comprar pelo link custa mais caro?
+            <span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button>
+          <div class="t-acc-panel" id="r1" role="region" aria-labelledby="p1"><div class="t-acc-panel-inner"><p>Não. O preço é o mesmo do Mercado Livre. A comissão da Gaveta Esperta sai do Mercado Livre, não de você.</p></div></div>
+        </div>
+        
+        <div class="t-acc" data-open="false">
+          <button class="t-acc-head" type="button" aria-expanded="false" aria-controls="r2" id="p2">Quem vende e entrega?
+            <span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button>
+          <div class="t-acc-panel" id="r2" role="region" aria-labelledby="p2"><div class="t-acc-panel-inner"><p>O Mercado Livre e a loja do anúncio. Pagamento, entrega, troca e garantia seguem as regras de lá.</p></div></div>
+        </div>
+        
+        <div class="t-acc" data-open="false">
+          <button class="t-acc-head" type="button" aria-expanded="false" aria-controls="r3" id="p3">O preço do site é o de hoje?
+            <span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button>
+          <div class="t-acc-panel" id="r3" role="region" aria-labelledby="p3"><div class="t-acc-panel-inner"><p>É o preço do dia do post. Promoções acabam, então confira o valor final na página do produto antes de pagar.</p></div></div>
+        </div>
+        
+        <div class="t-acc" data-open="false">
+          <button class="t-acc-head" type="button" aria-expanded="false" aria-controls="r4" id="p4">Como acho o produto que vi no post?
+            <span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button>
+          <div class="t-acc-panel" id="r4" role="region" aria-labelledby="p4"><div class="t-acc-panel-inner"><p>Cada produto tem um número no post. Digite esse número na busca, no topo desta página.</p></div></div>
+        </div>
+        
+        <div class="t-acc" data-open="false">
+          <button class="t-acc-head" type="button" aria-expanded="false" aria-controls="r5" id="p5">Para que serve o código?
+            <span class="t-acc-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6.5L8 10.5L12 6.5"/></svg></span></button>
+          <div class="t-acc-panel" id="r5" role="region" aria-labelledby="p5"><div class="t-acc-panel-inner"><p>Se o link abrir fora do app, toque no código para copiar e cole na busca do app do Mercado Livre.</p></div></div>
+        </div>
+        
+      </div>
+    </div>
   </div>
 </section>
 
@@ -326,15 +252,20 @@
   <div class="wrap">
     <div>
       <h2 class="h2" id="titulo-redes">Os próximos achadinhos saem primeiro nas redes</h2>
-      <p class="lead">Cada post vem numerado. É só procurar o número aqui.</p>
+      <p class="lead">Cada post vem com os produtos numerados.</p>
     </div>
     <div class="acoes-redes">
       <a class="btn" href="https://www.instagram.com/gavetaesperta/" rel="noopener" target="_blank">Seguir no Instagram</a>
-      <a class="btn btn--out" href="https://www.tiktok.com/@gavetaesperta" rel="noopener" target="_blank">Seguir no TikTok</a>
+      <a class="btn btn--sec" href="https://www.tiktok.com/@gavetaesperta" rel="noopener" target="_blank">Seguir no TikTok</a>
     </div>
   </div>
 </section>
 
+
+<div class="aviso t-toast" id="aviso" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  <span class="txt"></span>
+</div>
 </main>
 <footer class="rodape">
   <div class="wrap">
@@ -344,7 +275,7 @@
         <p>Achadinhos de casa e cozinha do Mercado Livre, com nota alta e preço conferido no dia do post.</p>
       </div>
       <div>
-        <h3>Páginas</h3>
+        <h2>Páginas</h2>
         <ul>
           <li><a href="#achadinhos">Achadinhos</a></li>
           <li><a href="sobre/">Sobre</a></li>
@@ -352,7 +283,7 @@
         </ul>
       </div>
       <div>
-        <h3>Redes</h3>
+        <h2>Redes</h2>
         <ul>
           <li><a href="https://www.instagram.com/gavetaesperta/" rel="noopener" target="_blank">Instagram</a></li>
           <li><a href="https://www.tiktok.com/@gavetaesperta" rel="noopener" target="_blank">TikTok</a></li>
@@ -360,67 +291,9 @@
         </ul>
       </div>
     </div>
-    <p class="rodape-aviso">Os links deste site são links de afiliado: se você comprar por eles, a Gaveta Esperta pode receber uma comissão, sem custo a mais para você. Os produtos são vendidos e entregues pelo Mercado Livre e pelas lojas de lá. Preços conferidos no dia da publicação e sujeitos a mudança. © 2026 Gaveta Esperta</p>
+    <p class="rodape-aviso">Se você comprar por um link deste site, a Gaveta Esperta pode receber uma comissão do Mercado Livre. Os produtos são vendidos e entregues pelo Mercado Livre e pelas lojas de lá. Preços conferidos no dia da publicação e sujeitos a mudança. © 2026 Gaveta Esperta</p>
   </div>
 </footer>
-
-<script>
-(() => {
-  const q = document.getElementById('q');
-  const form = q.closest('.busca');
-  const grade = document.getElementById('grade');
-  const cards = [...grade.querySelectorAll('.card')];
-  const vazio = document.getElementById('vazio');
-  const contagem = document.getElementById('contagem');
-  const ordem = document.getElementById('ordem');
-
-  function filtrar() {
-    const t = q.value.trim().toLowerCase().replace(/^(n[º°o.]?|#)\s*/, '');
-    form.classList.toggle('tem-texto', q.value.length > 0);
-    let n = 0;
-    cards.forEach(el => {
-      el.classList.remove('destaque');
-      const ok = !t || (/^\d+$/.test(t) ? el.dataset.num === t : el.dataset.nome.includes(t));
-      el.hidden = !ok;
-      if (ok) n++;
-    });
-    if (/^\d+$/.test(t) && n === 1) cards.find(el => !el.hidden).classList.add('destaque');
-    vazio.style.display = n || !cards.length ? 'none' : 'block';
-    contagem.textContent = n + (n === 1 ? ' produto' : ' produtos');
-  }
-
-  function ordenar() {
-    const v = ordem.value;
-    const chave = el => v === 'preco' ? +el.dataset.preco : v === 'desconto' ? -el.dataset.desconto : +el.dataset.ordem;
-    [...cards].sort((a, b) => chave(a) - chave(b)).forEach(el => grade.appendChild(el));
-  }
-
-  q.addEventListener('input', filtrar);
-  ordem.addEventListener('change', ordenar);
-  form.querySelector('.limpar').addEventListener('click', () => { q.value = ''; filtrar(); q.focus(); });
-  document.getElementById('ver-todos').addEventListener('click', () => { q.value = ''; filtrar(); });
-
-  // copia o código para buscar no app do Mercado Livre
-  grade.addEventListener('click', async e => {
-    const b = e.target.closest('.cod');
-    if (!b) return;
-    try { await navigator.clipboard.writeText(b.dataset.cod); } catch { return; }
-    const span = b.querySelector('span'), antes = span.textContent;
-    b.classList.add('ok'); span.textContent = 'copiado';
-    setTimeout(() => { b.classList.remove('ok'); span.textContent = antes; }, 1600);
-  });
-
-  // link direto para um produto: .../#37
-  function abrirHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
-    if (!/^\d+$/.test(h)) return;
-    q.value = h; filtrar();
-    document.getElementById('n' + h)?.scrollIntoView({ block: 'center' });
-  }
-  window.addEventListener('hashchange', abrirHash);
-  abrirHash();
-})();
-</script>
-
+<script src="assets/site.js" defer></script>
 </body>
 </html>
