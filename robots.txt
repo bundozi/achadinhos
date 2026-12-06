@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /exemplo/
+Disallow: /callback/
+
+Sitemap: https://bundozi.github.io/achadinhos/sitemap.xml
