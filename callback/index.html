@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Autorização concluída</title>
+<style>
+  body { margin: 0; background: #F7F1E8; color: #2A2623; font-family: 'Segoe UI', system-ui, sans-serif; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+  h1 { font-size: 24px; }
+  p { color: #776B61; line-height: 1.5; }
+  code { display: block; background: #fff; border: 2px solid #2A2623; border-radius: 14px; padding: 16px; margin: 20px 0 12px; font-size: 15px; word-break: break-all; }
+  button { font: inherit; font-weight: 700; background: #2F5D50; color: #fff; border: 0; border-radius: 999px; padding: 12px 26px; cursor: pointer; }
+  .erro { color: #D2553F; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="titulo">Autorização concluída</h1>
+  <p id="texto">Copie o código abaixo e cole no programa de posts. Ele vale por poucos minutos e não deve ser compartilhado.</p>
+  <code id="codigo">…</code>
+  <button id="copiar">Copiar código</button>
+</div>
+<script>
+  // Esta página só exibe o código: nada é enviado a lugar nenhum.
+  const params = new URLSearchParams(location.search);
+  const codigo = params.get('code');
+  const el = document.getElementById('codigo');
+  if (codigo) {
+    el.textContent = codigo;
+    history.replaceState(null, '', location.pathname); // tira o código da barra de endereço
+  } else {
+    document.getElementById('titulo').textContent = 'Nenhum código recebido';
+    document.getElementById('texto').innerHTML = '<span class="erro">' + (params.get('error_description') || params.get('error') || 'Abra esta página pelo link de autorização do Mercado Livre.') + '</span>';
+    el.style.display = 'none';
+    document.getElementById('copiar').style.display = 'none';
+  }
+  document.getElementById('copiar').onclick = async () => {
+    await navigator.clipboard.writeText(codigo);
+    document.getElementById('copiar').textContent = 'Copiado ✓';
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "numero": 1,
+    "link": "https://mercadolivre.com/sec/EXEMPLO1",
+    "nome": "Mixer de mão 3 em 1",
+    "preco": 49.9,
+    "emoji": "🥣",
+    "imagem": "",
+    "data": "2026-12-06"
+  },
+  {
+    "numero": 2,
+    "link": "https://mercadolivre.com/sec/EXEMPLO2",
+    "nome": "Kit 10 potes herméticos",
+    "preco": 44.9,
+    "emoji": "🫙",
+    "imagem": "",
+    "data": "2026-12-06"
+  },
+  {
+    "numero": 3,
+    "link": "https://mercadolivre.com/sec/EXEMPLO3",
+    "nome": "Mini processador de alho e cebola",
+    "preco": 27.9,
+    "emoji": "🧄",
+    "imagem": "",
+    "data": "2026-12-06"
+  },
+  {
+    "numero": 4,
+    "link": "https://mercadolivre.com/sec/EXEMPLO4",
+    "nome": "Organizador de tampas ajustável",
+    "preco": 32.9,
+    "emoji": "🍳",
+    "imagem": "",
+    "data": "2026-12-06"
+  },
+  {
+    "numero": 5,
+    "link": "https://mercadolivre.com/sec/EXEMPLO5",
+    "nome": "Escorredor de encaixar na panela",
+    "preco": 19.9,
+    "emoji": "🍝",
+    "imagem": "",
+    "data": "2026-12-06"
+  }
+]
